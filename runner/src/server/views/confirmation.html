@@ -87,11 +87,24 @@
         {% endif %}
       {% endif %}
       
-      {% if components.length > 0 %}
+      {# Notification banners sit directly below the next steps text, above the "What happens next" heading #}
+      {% set banners = [] %}
+      {% set otherComponents = [] %}
+      {% for component in components %}
+        {% if component.type == 'NotificationBanner' %}
+          {% set _ = banners.push(component) %}
+        {% else %}
+          {% set _ = otherComponents.push(component) %}
+        {% endif %}
+      {% endfor %}
+
+      {{ componentList(banners) }}
+
+      {% if otherComponents.length > 0 %}
         <h2 class="govuk-heading-m">What happens next</h2>
       {% endif %}
-      
-      {{ componentList(components) }}
+
+      {{ componentList(otherComponents) }}
     </div>
   </div>
 {% endblock %}

@@ -1642,13 +1642,13 @@
       },
       "components": [
         {
+          "type": "NotificationBanner",
+          "content": "<h2 class=\"govuk-heading-m govuk-!-margin-bottom-3\">Festive period delivery dates</h2>Orders placed by 15 December will be dispatched on 16 December. Orders placed after this date will be processed by our team in January."
+        },
+        {
           "name": "info",
           "type": "Para",
           "content": "<p class=\"govuk-body-m\">We have received your order. It may take up to 10 working days to dispatch the kit.<br></br>Instructions on how to set up the kit in the property will be included in the delivery package.</p>"
-        },
-        {
-          "type": "NotificationBanner",
-          "content": "<h2 class=\"govuk-heading-m govuk-!-margin-bottom-3\">Festive period delivery dates</h2>Orders placed by 15 December will be dispatched on 16 December. Orders placed after this date will be processed by our team in January."
         },
         {
           "name": "warningText",
