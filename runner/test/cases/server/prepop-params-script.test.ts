@@ -3,6 +3,7 @@ import * as Lab from "@hapi/lab";
 import fs from "fs";
 import path from "path";
 import vm from "vm";
+import { timeoutPreservedParamKeys } from "../../../src/server/plugins/engine/helpers";
 
 const { expect } = Code;
 const lab = Lab.script();
@@ -61,6 +62,18 @@ function run({ attrs, storage = {}, pathname = "/f/start" }: Options) {
 }
 
 suite("prepop-params.js", () => {
+  test("KEYS matches timeoutPreservedParamKeys on the server", () => {
+    const declared = script.match(/var KEYS = (\[[^\]]*\])/)?.[1];
+
+    expect(
+      declared,
+      "KEYS declaration not found in prepop-params.js"
+    ).to.exist();
+    expect(JSON.parse(String(declared).replace(/'/g, '"'))).to.equal(
+      timeoutPreservedParamKeys
+    );
+  });
+
   test("stores only r and d supplied by the server", () => {
     const { store, win } = run({
       attrs: {

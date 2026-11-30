@@ -58,6 +58,18 @@ suite("GET /{id}/status", () => {
     expect($(".govuk-phase-banner a").length).to.equal(0);
   });
 
+  test("flags the confirmation page so stored r and d are cleared", async () => {
+    const res = await server.inject({
+      method: "GET",
+      url: `/${formId}/status`,
+    });
+
+    const $ = cheerio.load(res.payload);
+    expect(res.statusCode).to.equal(200);
+    expect($("#prepop-params").attr("data-clear")).to.equal("true");
+    expect($("#prepop-params").attr("data-form-id")).to.equal(formId);
+  });
+
   test("links to the form's feedback url", async () => {
     form.def.feedback = { url: "https://example.com/feedback" };
 
