@@ -25,6 +25,7 @@ export { Html } from "./Html";
 export { InsetText } from "./InsetText";
 export { List } from "./List";
 export { MultilineTextField } from "./MultilineTextField";
+export { NotificationBanner } from "./NotificationBanner";
 export { NumberField } from "./NumberField";
 export { Para } from "./Para";
 export { RadiosField } from "./RadiosField";

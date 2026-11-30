@@ -222,6 +222,15 @@ export const ComponentTypes: ComponentDef[] = [
     schema: {},
   },
   {
+    name: "NotificationBanner",
+    type: "NotificationBanner",
+    title: "Notification banner",
+    subType: "content",
+    content: "",
+    options: {},
+    schema: {},
+  },
+  {
     name: "Details",
     type: "Details",
     title: "Details",
