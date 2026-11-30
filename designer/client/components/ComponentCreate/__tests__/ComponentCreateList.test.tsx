@@ -43,6 +43,7 @@ suite("ComponentCreateList", () => {
       "HTML",
       "Inset text",
       "List",
+      "Notification banner",
       "Paragraph",
       "Summary lists",
     ]);
