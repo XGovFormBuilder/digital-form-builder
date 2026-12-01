@@ -319,7 +319,8 @@
             }
           },
           "type": "ContactDetailsCollection",
-          "title": "Contact Details"
+          "title": "Contact Details",
+          "hint": "Provide at least one contact detail"
         }
       ],
       "next": [{ "path": "/close-contact" }]
