@@ -55,7 +55,7 @@
       "components": [
         {
           "type": "NotificationBanner",
-          "content": "<h2 class=\"govuk-heading-m govuk-!-margin-bottom-3\">Festive period delivery dates</h2>Orders placed by 15 December will be dispatched on 16 December. Orders placed after this date will be processed by our team in January."
+          "content": "<h3 class=\"govuk-heading-m govuk-!-margin-bottom-3\">Festive period delivery dates</h3>Orders placed by 15 December will be dispatched on 16 December. Orders placed after this date will be processed by our team in January."
         },
         {
           "type": "Para",
@@ -1643,7 +1643,7 @@
       "components": [
         {
           "type": "NotificationBanner",
-          "content": "<h2 class=\"govuk-heading-m govuk-!-margin-bottom-3\">Festive period delivery dates</h2>Orders placed by 15 December will be dispatched on 16 December. Orders placed after this date will be processed by our team in January."
+          "content": "<h3 class=\"govuk-heading-m govuk-!-margin-bottom-3\">Festive period delivery dates</h3>Orders placed by 15 December will be dispatched on 16 December. Orders placed after this date will be processed by our team in January."
         },
         {
           "name": "info",
