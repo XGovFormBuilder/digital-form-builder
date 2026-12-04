@@ -1,0 +1,7 @@
+{% from "notification-banner/macro.njk" import govukNotificationBanner %}
+
+{% macro NotificationBanner(component) %}
+  {{ govukNotificationBanner({
+    html: component.model.content
+  }) }}
+{% endmacro %}

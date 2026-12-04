@@ -36,7 +36,7 @@
       "text": "Accessibility Statement"
     },
     {
-      "href": "https://contact.radiation.ukhsa.gov.uk/radiation-protection-sciences-enquiry",
+      "href": "https://www.gov.uk/guidance/contact-radiation-protection-sciences",
       "text": "Contact"
     },
     {
@@ -53,6 +53,10 @@
       "path": "/gas-test-kit-start",
       "title": "Order a home radon gas test kit",
       "components": [
+        {
+          "type": "NotificationBanner",
+          "content": "<h3 class=\"govuk-heading-m govuk-!-margin-bottom-3\">Festive period delivery dates</h3>Orders placed by 15 December will be dispatched on 16 December. Orders placed after this date will be processed by our team in January."
+        },
         {
           "type": "Para",
           "content": "Use this service to order a radon gas test kit for a property in the UK and the Isle of Man.</br></br>The radon gas test kit measures the level of radon in your property over a period of three months. The results will show if the radon level is above the Action Level or not as advised by the UK Health Security Agency. If your result is above the Action Level, you should take steps to reduce it."
@@ -87,7 +91,7 @@
         },
         {
           "type": "Html",
-          "content": "<ul class=\"govuk-list govuk-list--bullet\"><li>if you are a landlord, you have a duty of Care under the Housing Act (2004) to provide a safe home - you can find more information on the need for action with regards to radon gas defined by the <a href=\"https://www.gov.uk/guidance/guidance-on-radon-for-local-authorities-and-landlords\">Housing Health and Safety Rating System (HHSRS)</a></li><li>if your property's radon level has been measure before using UKHSA, you may be eligible for a free retest - you will be asked your name, address, and the method of remediaton you have used to determine your eligibility</li><li>if you would like 20 or more radon detectors, or are a public sector organisation, <a href=\"https://contact.radiation.ukhsa.gov.uk/radiation-protection-sciences-enquiry\">contact us</a> as discounts may be available</li></ul>"
+          "content": "<ul class=\"govuk-list govuk-list--bullet\"><li>if you are a landlord, you have a duty of Care under the Housing Act (2004) to provide a safe home - you can find more information on the need for action with regards to radon gas defined by the <a href=\"https://www.gov.uk/guidance/guidance-on-radon-for-local-authorities-and-landlords\">Housing Health and Safety Rating System (HHSRS)</a></li><li>if your property's radon level has been measure before using UKHSA, you may be eligible for a free retest - you will be asked your name, address, and the method of remediaton you have used to determine your eligibility</li><li>if you would like 20 or more radon detectors, or are a public sector organisation, <a href=\"https://www.gov.uk/guidance/contact-radiation-protection-sciences\">contact us</a> as discounts may be available</li></ul>"
         },
         {
           "type": "Para",
@@ -1638,6 +1642,10 @@
       },
       "components": [
         {
+          "type": "NotificationBanner",
+          "content": "<h3 class=\"govuk-heading-m govuk-!-margin-bottom-3\">Festive period delivery dates</h3>Orders placed by 15 December will be dispatched on 16 December. Orders placed after this date will be processed by our team in January."
+        },
+        {
           "name": "info",
           "type": "Para",
           "content": "<p class=\"govuk-body-m\">We have received your order. It may take up to 10 working days to dispatch the kit.<br></br>Instructions on how to set up the kit in the property will be included in the delivery package.</p>"
@@ -1650,7 +1658,7 @@
         {
           "name": "final links",
           "type": "Para",
-          "content": "<p class=\"govuk-body-m\"><a href=\"https://submit.forms.service.gov.uk/form/266710/radon-services-feedback-form\">What did you think of this service?</a> (takes 30 seconds)</p><p class=\"govuk-body-m\"><a href=\"gas-test-kit-start\">Order another radon gas test kit</a></p><p class=\"govuk-body-m\"><a href=\"https://contact.radiation.ukhsa.gov.uk/radiation-protection-sciences-enquiry\">Contact Radon services team</a></p><p class=\"govuk-body-m\"><a href=\"https://www.gov.uk/guidance/radon-services-for-homeowners-or-householders\">Go to Radon services for homeowners or householders</a></p>"
+          "content": "<p class=\"govuk-body-m\"><a href=\"https://submit.forms.service.gov.uk/form/266710/radon-services-feedback-form\">What did you think of this service?</a> (takes 30 seconds)</p><p class=\"govuk-body-m\"><a href=\"gas-test-kit-start\">Order another radon gas test kit</a></p><p class=\"govuk-body-m\"><a href=\"https://www.gov.uk/guidance/contact-radiation-protection-sciences\">Contact Radon services team</a></p><p class=\"govuk-body-m\"><a href=\"https://www.gov.uk/guidance/radon-services-for-homeowners-or-householders\">Go to Radon services for homeowners or householders</a></p>"
         }
       ]
     }

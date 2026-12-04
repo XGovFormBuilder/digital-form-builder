@@ -203,6 +203,8 @@
     "MonthYearField_info": "Allows users to manually enter a Month and Year",
     "MultilineTextField": "Multiline text",
     "MultilineTextField_info": "A text box for users to enter multiple lines of text into, for example as 'Additional info'",
+    "NotificationBanner": "Notification banner",
+    "NotificationBanner_info": "A banner that highlights important information to users, for example service updates or delivery delays",
     "NumberField": "Number",
     "NumberField_info": "A text box that users can only enter numbers into",
     "Para": "Paragraph",
