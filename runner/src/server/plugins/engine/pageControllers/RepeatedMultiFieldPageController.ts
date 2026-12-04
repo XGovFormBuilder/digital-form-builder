@@ -19,6 +19,7 @@ const contentTypes: Array<ComponentDef["type"]> = [
   "Details",
   "Html",
   "InsetText",
+  "NotificationBanner",
 ];
 
 function isInputType(component) {

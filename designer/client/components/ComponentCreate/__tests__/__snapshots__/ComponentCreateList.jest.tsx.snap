@@ -113,6 +113,19 @@ exports[`ComponentCreateList should match snapshot 1`] = `
               class="govuk-link"
               href="#0"
             >
+              Notification banner
+            </a>
+            <div
+              class="govuk-hint"
+            >
+              A banner that highlights important information to users, for example service updates or delivery delays
+            </div>
+          </li>
+          <li>
+            <a
+              class="govuk-link"
+              href="#0"
+            >
               Paragraph
             </a>
             <div

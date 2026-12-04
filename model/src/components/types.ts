@@ -23,6 +23,7 @@ export enum ComponentTypeEnum {
   Para = "Para",
   Html = "Html",
   InsetText = "InsetText",
+  NotificationBanner = "NotificationBanner",
   Details = "Details",
   FlashCard = "FlashCard",
   List = "List",
@@ -58,6 +59,7 @@ export type ComponentType =
   | "Para"
   | "Html"
   | "InsetText"
+  | "NotificationBanner"
   | "Details"
   | "FlashCard"
   | "List"
@@ -344,6 +346,10 @@ export interface InsetTextComponent extends ContentFieldBase {
   type: "InsetText";
 }
 
+export interface NotificationBannerComponent extends ContentFieldBase {
+  type: "NotificationBanner";
+}
+
 export interface DisplayAddressComponent extends ContentFieldBase {
   type: "DisplayAddress";
 }
@@ -440,6 +446,7 @@ export interface ContextComponent extends ListFieldBase {
 
 export type ComponentDef =
   | InsetTextComponent
+  | NotificationBannerComponent
   | AutocompleteFieldComponent
   | CheckboxesFieldComponent
   | DateFieldComponent
@@ -496,6 +503,7 @@ export type ContentComponentsDef =
   | DetailsComponent
   | HtmlComponent
   | InsetTextComponent
+  | NotificationBannerComponent
   | ListComponent
   | FlashCardComponent
   | ContentWithStateComponent
