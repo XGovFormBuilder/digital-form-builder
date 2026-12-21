@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 import { FormConfiguration } from "../";
 
 describe("Form configuration", () => {
@@ -32,6 +30,6 @@ describe("Form configuration", () => {
   });
 
   test("should bork if no key provided", () => {
-    expect(() => new FormConfiguration()).toThrow(Error);
+    expect(() => new FormConfiguration("")).toThrow(Error);
   });
 });

@@ -6,6 +6,9 @@
     "rootDir": "src",
     "composite": true,
     "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationDir": "dist/module",
+    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
     "skipLibCheck": true
   },
   "include": ["./src"],

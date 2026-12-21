@@ -134,7 +134,7 @@ interface ListFieldBase {
     customValidationMessages?: Record<string, string>;
   };
   list: string;
-  schema: {};
+  schema: object;
 }
 
 interface ContentFieldBase {
@@ -144,7 +144,7 @@ interface ContentFieldBase {
   title: string;
   content: string;
   options: ContentOptions;
-  schema: {};
+  schema: object;
 }
 
 interface DateFieldBase {
@@ -163,7 +163,7 @@ interface DateFieldBase {
     disableChangingFromSummary?: boolean;
     customValidationMessages?: Record<string, string>;
   };
-  schema: {};
+  schema: object;
 }
 
 // Text Fields
@@ -234,7 +234,7 @@ export interface FileUploadFieldComponent {
     disableChangingFromSummary?: boolean;
     accept?: string;
   };
-  schema: {};
+  schema: object;
 }
 
 export interface UkAddressFieldComponent extends TextFieldBase {

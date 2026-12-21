@@ -1,18 +1,24 @@
-const conditionValueFactories = {};
+type ConditionValueFactory = (obj: any) => any;
+
+interface ConditionValueFactories {
+  [type: string]: ConditionValueFactory;
+}
+
+const conditionValueFactories: ConditionValueFactories = {};
 
 class Registration {
-  type;
+  type: string;
 
-  constructor(type, factory) {
+  constructor(type: string, factory: ConditionValueFactory) {
     conditionValueFactories[type] = factory;
     this.type = type;
   }
 }
 
-export class AbstractConditionValue {
-  type;
+export abstract class AbstractConditionValue {
+  type: string;
 
-  constructor(registration) {
+  constructor(registration: Registration) {
     if (new.target === AbstractConditionValue) {
       throw new TypeError("Cannot construct ConditionValue instances directly");
     }
@@ -24,16 +30,28 @@ export class AbstractConditionValue {
     this.type = registration.type;
   }
 
-  toPresentationString() {}
-  toExpression() {}
+  abstract toPresentationString(): string;
+  abstract toExpression(): string;
+}
+
+interface ConditionValueData {
+  value: string;
+  display?: string;
+}
+
+interface RelativeTimeValueData {
+  timePeriod: string;
+  timeUnit: string;
+  direction: string;
+  timeOnly?: boolean;
 }
 
 const valueType = registerValueType("Value", (obj) => ConditionValue.from(obj));
 export class ConditionValue extends AbstractConditionValue {
-  value;
-  display;
+  value: string;
+  display: string;
 
-  constructor(value, display) {
+  constructor(value: string, display?: string) {
     super(valueType);
     if (!value || typeof value !== "string") {
       throw Error(`value ${value} is not valid`);
@@ -53,11 +71,11 @@ export class ConditionValue extends AbstractConditionValue {
     return this.value;
   }
 
-  static from(obj) {
+  static from(obj: ConditionValueData): ConditionValue {
     return new ConditionValue(obj.value, obj.display);
   }
 
-  clone() {
+  clone(): ConditionValue {
     return ConditionValue.from(this);
   }
 }
@@ -83,12 +101,17 @@ export const relativeTimeValueType = registerValueType("RelativeTime", (obj) =>
   RelativeTimeValue.from(obj)
 );
 export class RelativeTimeValue extends AbstractConditionValue {
-  timePeriod;
-  timeUnit;
-  direction;
-  timeOnly;
+  timePeriod: string;
+  timeUnit: string;
+  direction: string;
+  timeOnly: boolean;
 
-  constructor(timePeriod, timeUnit, direction, timeOnly = false) {
+  constructor(
+    timePeriod: string,
+    timeUnit: string,
+    direction: string,
+    timeOnly = false
+  ) {
     super(relativeTimeValueType);
     if (typeof timePeriod !== "string") {
       throw Error(`time period ${timePeriod} is not valid`);
@@ -123,7 +146,7 @@ export class RelativeTimeValue extends AbstractConditionValue {
       : `dateForComparison(${timePeriod}, '${this.timeUnit}')`;
   }
 
-  static from(obj) {
+  static from(obj: RelativeTimeValueData): RelativeTimeValue {
     return new RelativeTimeValue(
       obj.timePeriod,
       obj.timeUnit,
@@ -132,7 +155,7 @@ export class RelativeTimeValue extends AbstractConditionValue {
     );
   }
 
-  clone() {
+  clone(): RelativeTimeValue {
     return RelativeTimeValue.from(this);
   }
 }
@@ -144,10 +167,13 @@ export class RelativeTimeValue extends AbstractConditionValue {
  * Otherwise we can't guarantee they've been registered for deserialization before
  * valueFrom is called
  */
-function registerValueType(type, factory) {
+function registerValueType(
+  type: string,
+  factory: ConditionValueFactory
+): Registration {
   return new Registration(type, factory);
 }
 
-export function valueFrom(obj) {
+export function valueFrom(obj: { type: string; [key: string]: any }): any {
   return conditionValueFactories[obj.type](obj);
 }

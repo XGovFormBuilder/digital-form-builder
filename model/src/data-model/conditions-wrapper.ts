@@ -12,6 +12,7 @@ export type ConditionRawData = {
   name: string;
   displayName: string;
   value: ConditionWrapperValue;
+  expression: string;
 };
 
 export class ConditionsWrapper {
