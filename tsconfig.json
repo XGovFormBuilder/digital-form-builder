@@ -10,7 +10,7 @@
     "sourceMap": true,
     "jsx": "react",
     "resolveJsonModule": true,
-
+    "skipLibCheck": true,
 
     /* Strict Type-Checking Options */
     "strict": true,
