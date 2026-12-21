@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 import { Schema } from "../schema";
 
 const baseConfiguration = {
@@ -26,7 +24,7 @@ test("allows feedback URL to be an empty string when feedbackForm is false", () 
     name: "Schema fix 3",
   };
 
-  const { value, error } = Schema.validate(goodConfiguration, {
+  const { error } = Schema.validate(goodConfiguration, {
     abortEarly: false,
   });
 

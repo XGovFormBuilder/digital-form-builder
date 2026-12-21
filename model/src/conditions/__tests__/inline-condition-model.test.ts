@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 import {
   Coordinator,
   ConditionsModel,
@@ -10,6 +8,7 @@ import {
   dateUnits,
   RelativeTimeValue,
   ConditionValue,
+  ComponentType,
 } from "../..";
 import { ConditionRef } from "..";
 
@@ -1080,7 +1079,7 @@ describe("inline condition model", () => {
           () =>
             new Condition(
               new ConditionField("badger", "TextField", "Badger"),
-              null,
+              (null as unknown) as string,
               new ConditionValue("Monkeys")
             )
         ).toThrow(Error);
@@ -1101,7 +1100,12 @@ describe("inline condition model", () => {
     describe("invalid field", () => {
       test("should throw an error on condition creation if no field provided", () => {
         expect(
-          () => new Condition(null, "is", new ConditionValue("Monkeys"))
+          () =>
+            new Condition(
+              (null as unknown) as ConditionField,
+              "is",
+              new ConditionValue("Monkeys")
+            )
         ).toThrow(Error);
       });
 
@@ -1117,15 +1121,20 @@ describe("inline condition model", () => {
       });
 
       test("should throw an error on field creation if no value provided", () => {
-        expect(() => new ConditionField(null, "TextField", "Badger")).toThrow(
+        expect(() => new ConditionField("", "TextField", "Badger")).toThrow(
           Error
         );
       });
 
       test("should throw an error on field creation if no type provided", () => {
-        expect(() => new ConditionField("badger", undefined, "Badger")).toThrow(
-          Error
-        );
+        expect(
+          () =>
+            new ConditionField(
+              "badger",
+              (null as unknown) as ComponentType,
+              "Badger"
+            )
+        ).toThrow(Error);
       });
 
       test("should throw an error on field creation if invalid type provided", () => {
@@ -1147,7 +1156,7 @@ describe("inline condition model", () => {
       });
 
       test("should throw an error on field creation if no display value provided", () => {
-        expect(() => new ConditionField("badger", "TextField", null)).toThrow(
+        expect(() => new ConditionField("badger", "TextField", "")).toThrow(
           Error
         );
       });
@@ -1166,7 +1175,7 @@ describe("inline condition model", () => {
             new Condition(
               new ConditionField("badger", "TextField", "Badger"),
               "is",
-              undefined,
+              (undefined as unknown) as ConditionValue,
               undefined
             )
         ).toThrow(Error);
@@ -1184,8 +1193,7 @@ describe("inline condition model", () => {
       });
 
       test("should throw an error on value creation if no value provided", () => {
-        // @ts-ignore
-        expect(() => new ConditionValue()).toThrow(Error);
+        expect(() => new ConditionValue("")).toThrow(Error);
       });
 
       test("should throw an error on value creation if display value is provided and is not a string", () => {
@@ -1249,12 +1257,15 @@ describe("inline condition model", () => {
 
     describe("invalid group def", () => {
       test("should throw error if there is no last value", () => {
-        // @ts-ignore
-        expect(() => new ConditionGroupDef(3)).toThrow(Error);
+        expect(
+          () => new ConditionGroupDef(3, (null as unknown) as number)
+        ).toThrow(Error);
       });
 
       test("should throw error if there is no first value", () => {
-        expect(() => new ConditionGroupDef(null, 3)).toThrow(Error);
+        expect(
+          () => new ConditionGroupDef((null as unknown) as number, 3)
+        ).toThrow(Error);
       });
 
       test("should throw error if first > last", () => {

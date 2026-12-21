@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 import { ConditionValue, conditionValueFrom } from "../..";
 
 describe("inline condition values", () => {
